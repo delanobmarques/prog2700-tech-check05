@@ -5,10 +5,12 @@ This template provides a minimal setup to get React working in Vite with HMR and
 ## Setup
 After cloning your repository, run:
 
-- Use the following command to install all necessary npm packages (not included in the GitHub repository) for the React application as stored in the package.json file:
-`npm install`
-- Use the following command to start a local server:
-`npm run dev`
+- Install all the packages listed in package.json (they are not stored in the GitHub repository):
+`pnpm install`
+- Start a local development server:
+`pnpm dev`
+- Run the tests that check your work:
+`pnpm test`
 
 
 ## Objective
@@ -23,7 +25,22 @@ Create a simple React application that displays a list of recipes and their deta
 
 ### Important Notes
 React Router, Axios, and React Bootstrap dependencies are included in the project.
-There are no tests included with this Tech Check. Simply try to display a result similar to the following:
+Run `pnpm test` to check your work. The tests start your app, click your navigation links and check what is displayed, and finish with a score such as `TECH CHECK 05 SCORE: 10/10 tests passing`. The tests replace the recipes API with their own sample data, so your app must display the data it fetches: hard-coded recipes will not pass. Do not modify the `tests` folder or `vitest.config.js`: they are replaced with the original files when your work is marked.
+
+| # | The test checks that... |
+| :---: | --- |
+| 1 | The Header component displays Home and Recipes navigation links |
+| 2 | The Home page displays information about the app (and no recipes) |
+| 3 | The Footer component displays your name |
+| 4 | Clicking the Recipes link shows the Recipes page (React Router) |
+| 5 | Clicking the Home link returns to the Home page (React Router) |
+| 6 | Recipes are fetched from https://dummyjson.com/recipes using axios |
+| 7 | The Recipes page displays the name of every recipe |
+| 8 | The Recipes page displays the image of every recipe |
+| 9 | The Recipes page displays the ingredients of every recipe |
+| 10 | Each recipe is shown in its own Bootstrap card (name, image and ingredients) |
+
+Your result should look similar to the following:
 !["Expected Ouput"](./tech-check-05-a.PNG)
 --------------------------
 !["Expected Ouput"](./tech-check-05-b.PNG)
@@ -34,7 +51,7 @@ If you complete the Tech Check outside of class time, commit and push your subse
 ### Marking Scheme
 Final Grade | Requirement
 :---: | ---
-|**10/10** | Tech check is correct (matches desired output) and is completed within the allotted in-class time.
-|**8/10** | Tech check is correct (matches desired output) and is completed within a 12-hour grace period beginning immediately following the end of in-class time.
-|**6/10** | Tech check is correct (matches desired output) and is completed and submitted after the 12-hour grace period has elapsed.
-|**0/10** | Tech check is not submitted or does not match desired output.
+|**10/10** | Tech check is correct (passes all tests) and is completed within the allotted in-class time.
+|**8/10** | Tech check is correct (passes all tests) and is completed within a 12-hour grace period beginning immediately following the end of in-class time.
+|**6/10** | Tech check is correct (passes all tests) and is completed and submitted after the 12-hour grace period has elapsed.
+|**0/10** | Tech check is not submitted or does not pass all tests.
