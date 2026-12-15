@@ -14,34 +14,39 @@ After cloning your repository, run:
 
 
 ## Objective
-Create a simple, single-page React application that displays a list of recipes and their details. The page shows a header, information about the app, all recipes (name, image, and ingredients) and a footer. Use useState and useEffect to store and fetch the data (using axios), props to pass each recipe to its card, and react-bootstrap to style.
+Finish a React application that displays a list of recipes and their details. The app is already set up for you: React Router handles the Home and Recipes pages, axios fetches the recipes from https://dummyjson.com/recipes into state, and React-Bootstrap is installed for styling. Your job is to build the components, pass data with props, and use state for a search.
+
+### Already provided (you do not need to change these)
+- `src/main.jsx` and `src/App.jsx`: React Router and the Home and Recipes routes
+- `src/components/Header.jsx`: the Home and Recipes navigation links
+- `src/components/Recipes.jsx`: the code that fetches the recipes into the `recipes` state variable (you add to this file)
 
 ## Requirements
-1. Header Component: display a title for the app
-2. Home Component: display information about the app
-3. Recipes Component: fetch all recipes from the following API with axios, store them in state, and render one `RecipeCard` for each recipe: https://dummyjson.com/recipes
-4. RecipeCard Component: receive one recipe through a prop named `recipe` (`<RecipeCard recipe={recipe} />`) and display its name, image, and ingredients in a Bootstrap Card
-5. Footer Component: display your name
-6. You should make use of the provided src files (e.g. try to make use of the provided CSS, although you may need to modify the selectors based on the HTML structure your JSX creates). You will need to add your Components to App.jsx for the application to work.
+1. Home Component: display information about the app
+2. Footer Component: display your name
+3. RecipeCard Component: receive one recipe through a prop named `recipe` (`<RecipeCard recipe={recipe} />`) and display its name, image, and ingredients in a React-Bootstrap `Card`
+4. Recipes Component: render one `RecipeCard` for each recipe in the `recipes` state
+5. Search: in the Recipes component, add a search box (`<input type="search">`, `<input type="text">` or React-Bootstrap `Form.Control`). Store what the user types in state with `useState`, and show only the recipes whose name contains it, ignoring upper/lower case. When no recipe matches, show the message `No recipes found`
+6. You should make use of the provided src files (e.g. try to make use of the provided CSS, although you may need to modify the selectors based on the HTML structure your JSX creates).
 
 ### Important Notes
-Axios and React Bootstrap dependencies are included in the project.
-Run `pnpm test` to check your work. The tests start your app, check what is displayed and render your components on their own to check their props, and finish with a score such as `TECH CHECK 05 SCORE: 10/10 tests passing`. The tests replace the recipes API with their own sample data, so your app must display the data it fetches: hard-coded recipes will not pass. Do not modify the `tests` folder or `vitest.config.js`: they are replaced with the original files when your work is marked.
+React Router, Axios, and React Bootstrap are already set up in the project.
+Run `pnpm test` to check your work. The tests start your app, click the navigation links, check what is displayed, type in your search box and render your components on their own to check their props, and finish with a score such as `TECH CHECK 05 SCORE: 10/10 tests passing`. The tests replace the recipes API with their own sample data, so your app must display the data it fetches: hard-coded recipes will not pass. Do not modify the `tests` folder or `vitest.config.js`: they are replaced with the original files when your work is marked.
 
 | # | The test checks that... |
 | :---: | --- |
-| 1 | The Header component displays a title for the app |
-| 2 | The Home component displays information about the app |
-| 3 | The Footer component displays your name |
-| 4 | Recipes are fetched from https://dummyjson.com/recipes using axios |
-| 5 | RecipeCard displays the name from its `recipe` prop |
-| 6 | RecipeCard displays the image from its `recipe` prop |
-| 7 | RecipeCard displays the ingredients from its `recipe` prop |
-| 8 | RecipeCard is a Bootstrap Card |
-| 9 | Recipes renders a RecipeCard for every fetched recipe, passing it as the `recipe` prop |
-| 10 | The page shows every recipe (name, image and ingredients) in its own card |
+| 1 | The Home component displays information about the app |
+| 2 | The Footer component displays your name |
+| 3 | RecipeCard displays the name from its `recipe` prop |
+| 4 | RecipeCard displays the image from its `recipe` prop |
+| 5 | RecipeCard displays the ingredients from its `recipe` prop |
+| 6 | RecipeCard is a Bootstrap Card |
+| 7 | Recipes renders a RecipeCard for every fetched recipe, passing it as the `recipe` prop |
+| 8 | The Recipes page shows every fetched recipe in its own card (name, image and ingredients) |
+| 9 | Typing in the search box shows only the recipes whose name matches (any case) |
+| 10 | A `No recipes found` message shows when nothing matches the search |
 
-Your result should look similar to the following (all on one page; navigation links are not required):
+Your result should look similar to the following (the Recipes page also has a search box above the recipes):
 !["Expected Ouput"](./tech-check-05-a.PNG)
 --------------------------
 !["Expected Ouput"](./tech-check-05-b.PNG)
