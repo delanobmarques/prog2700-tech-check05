@@ -1,3 +1,4 @@
+// TODO: display information about the app
 const Home = () => {
   return (
     <div>Home</div>
