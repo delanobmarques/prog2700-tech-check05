@@ -1,0 +1,6 @@
+# Build scripts that dependencies may run during install (pnpm v11+).
+# esbuild's postinstall only checks its binary, which pnpm already installs
+# from esbuild's platform package, so it is reviewed and left off (false).
+# Listing it stops `pnpm install` from failing with ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  esbuild: false
